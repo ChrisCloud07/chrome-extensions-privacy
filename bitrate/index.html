@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B站直播码率监控 隐私政策 / Privacy Policy</title>
+  <style>
+    :root { --bg: #ffffff; --text: #1f2329; --muted: #6b7280; --border: #e3e5e8; --accent: #00aeec; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #11141c; --text: #e6e7ea; --muted: #9aa0a8; --border: #2a2f3d; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    h2 { font-size: 18px; margin: 28px 0 8px; }
+    .meta { color: var(--muted); margin: 0 0 16px; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+    a { color: var(--accent); }
+    code { font-size: 0.92em; }
+  </style>
+</head>
+<body>
+<main>
+
+<section lang="zh-CN">
+  <h1>B站直播码率监控 隐私政策</h1>
+  <p class="meta">生效日期：2026 年 12 月 12 日 · <a href="#en">English version below</a></p>
+
+  <p>「B站直播码率监控」（Bilibili Live Bitrate Monitor，以下简称“本扩展”）是一款 Google Chrome 浏览器扩展，用于在用户访问 <code>https://live.bilibili.com/*</code> 直播间页面时，在本地实时统计并展示直播流码率与播放性能指标。本政策说明本扩展如何处理数据。</p>
+
+  <h2>1. 不收集、不上传任何用户数据</h2>
+  <p>本扩展完全在你的本地浏览器中运行，没有任何远程服务器、统计分析、广告或追踪代码。本扩展不会收集、存储、出售或向任何第三方传输你的个人信息、账号信息、浏览历史或直播观看记录。</p>
+
+  <h2>2. 仅保存在本机浏览器中的设置数据</h2>
+  <p>本扩展仅使用 <code>chrome.storage.local</code> 在你的设备上保存界面偏好设置，包括：</p>
+  <ul>
+    <li>码率统计滑动窗口时长（<code>1s</code> / <code>3s</code> / <code>5s</code>）；</li>
+    <li>码率显示单位偏好（自动 / Kbps / Mbps）；</li>
+    <li>页面悬浮窗的显示状态、折叠状态与拖动后的屏幕坐标位置。</li>
+  </ul>
+  <p>上述设置仅保留在本机，不会上传到外部服务器。卸载本扩展后，浏览器会自动清除全部本地存储数据。</p>
+
+  <h2>3. 仅在内存中的临时实时指标</h2>
+  <p>当你打开 B站直播间时，本扩展仅在当前浏览器内存中统计播放器喂流字节数、分辨率、帧率、丢帧数、缓冲时长、编解码格式和流媒体 CDN 域名，用于实时渲染悬浮窗和扩展弹窗中的曲线图。刷新或关闭标签页后，这些临时数据会立即清除。</p>
+
+  <h2>4. 权限用途说明</h2>
+  <ul>
+    <li><code>storage</code>：保存用户的本地显示偏好与悬浮窗位置。</li>
+    <li><code>activeTab</code>：在你点击工具栏扩展图标时，识别当前标签页是否为 B站直播间以展示对应的实时统计数据。</li>
+    <li>访问 <code>https://live.bilibili.com/*</code>：仅在 B站直播间页面挂载本地码率统计脚本与悬浮窗界面，不作用于其他任何网站。</li>
+  </ul>
+
+  <h2>5. 政策变更</h2>
+  <p>如本政策有更新，最新版本将发布在本页面并同步更新生效日期。</p>
+
+  <h2>6. 联系方式</h2>
+  <p>如对本政策有任何疑问，请联系：<a href="mailto:christopheryyx@foxmail.com">christopheryyx@foxmail.com</a></p>
+</section>
+
+<hr />
+
+<section lang="en" id="en">
+  <h1>Bilibili Live Bitrate Monitor Privacy Policy</h1>
+  <p class="meta">Effective date: December 12, 2026</p>
+
+  <p>"Bilibili Live Bitrate Monitor" ("the extension") is a Google Chrome extension that measures and visualizes real-time live stream bitrate and video playback statistics locally when you visit <code>https://live.bilibili.com/*</code>. This policy explains how the extension handles data.</p>
+
+  <h2>1. No Data Collection or Transmission</h2>
+  <p>The extension runs entirely locally in your browser. It has no backend server and contains no analytics, advertising, or tracking code. The developer does not collect, receive, store, sell, or transmit any personal information, account data, browsing history, or viewing activity.</p>
+
+  <h2>2. Local Preference Storage</h2>
+  <p>The extension uses <code>chrome.storage.local</code> solely to persist your UI preferences on your device:</p>
+  <ul>
+    <li>Bitrate averaging window duration (<code>1s</code>, <code>3s</code>, or <code>5s</code>);</li>
+    <li>Bitrate unit preference (Auto, Kbps, or Mbps);</li>
+    <li>In-page overlay visibility, collapsed state, and saved drag position.</li>
+  </ul>
+  <p>These preferences never leave your browser and are deleted automatically if you uninstall the extension.</p>
+
+  <h2>3. Ephemeral In-Memory Stream Telemetry</h2>
+  <p>While watching a Bilibili Live room, the extension temporarily calculates stream byte rates, video resolution, FPS, dropped frames, buffer length, codec names, and stream CDN hostname strictly in browser memory to render the live overlay and popup chart. This telemetry is discarded immediately when the tab is reloaded or closed.</p>
+
+  <h2>4. Permissions</h2>
+  <ul>
+    <li><code>storage</code>: saves your local display preferences and floating overlay position.</li>
+    <li><code>activeTab</code>: allows the extension popup to check whether the active tab is a Bilibili Live room when you click the toolbar icon.</li>
+    <li>Host access to <code>https://live.bilibili.com/*</code>: runs the local stream telemetry observer and renders the floating monitor exclusively on Bilibili Live pages.</li>
+  </ul>
+
+  <h2>5. Changes to This Policy</h2>
+  <p>If this policy is updated, the revised version will be posted on this page with an updated effective date.</p>
+
+  <h2>6. Contact</h2>
+  <p>If you have any questions about this policy, please contact: <a href="mailto:christopheryyx@foxmail.com">christopheryyx@foxmail.com</a></p>
+</section>
+
+</main>
+</body>
+</html>
