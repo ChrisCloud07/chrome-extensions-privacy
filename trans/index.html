@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DeepSeek 沉浸翻译 隐私政策 / Privacy Policy</title>
+  <title>沉浸式翻译 by CC 隐私政策 / Privacy Policy</title>
   <style>
     :root { --bg: #ffffff; --text: #1f2329; --muted: #6b7280; --border: #e3e5e8; --accent: #4d6bfe; }
     @media (prefers-color-scheme: dark) {
@@ -24,44 +24,44 @@
 <main>
 
 <section lang="zh-CN">
-  <h1>DeepSeek 沉浸翻译 隐私政策</h1>
-  <p class="meta">生效日期：2026 年 12 月 12 日 · <a href="#en">English version below</a></p>
+  <h1>沉浸式翻译 by CC 隐私政策</h1>
+  <p class="meta">生效日期：2026 年 12 月 16 日 · <a href="#en">English version below</a></p>
 
-  <p>「DeepSeek 沉浸翻译」（以下简称“本扩展”）是一款 Google Chrome 浏览器扩展，使用用户自己提供的 DeepSeek API Key 对网页进行双语对照翻译。本政策说明本扩展会处理哪些数据、如何处理以及你的选择。</p>
+  <p>「沉浸式翻译 by CC」（Immersive Translate by CC，以下简称“本扩展”）是一款 Google Chrome 浏览器扩展，使用用户自己提供的 DeepSeek 或 Google Gemini API Key 对网页进行双语对照翻译。本政策说明本扩展会处理哪些数据、如何处理以及你的选择。</p>
 
   <h2>1. 本扩展的开发者不收集任何数据</h2>
   <p>本扩展没有自己的服务器。开发者不会收集、接收、存储、出售或分享你的任何个人信息、浏览记录或网页内容。本扩展不包含任何统计分析、广告或追踪代码。</p>
 
   <h2>2. 保存在你本机浏览器中的数据</h2>
   <ul>
-    <li><strong>DeepSeek API Key</strong>：保存在浏览器的本地扩展存储（<code>chrome.storage.local</code>）中，只存在于你的设备上，不会同步到其他设备。</li>
-    <li><strong>偏好设置</strong>（模型名称、目标语言、显示方式、译文样式）：保存在浏览器的扩展同步存储（<code>chrome.storage.sync</code>）中。如果你开启了浏览器的账号同步，这些设置会由浏览器同步到你登录的其他设备。</li>
-    <li><strong>悬浮按钮位置</strong>：保存在本地扩展存储中。</li>
-    <li><strong>翻译结果缓存</strong>：只临时保存在当前标签页的内存中，刷新或关闭页面后即被清除。</li>
+    <li><strong>API Key</strong>：你填写的 DeepSeek API Key（<code>apiKey</code>）与 Google Gemini API Key（<code>geminiApiKey</code>）分别保存在浏览器的本地扩展存储（<code>chrome.storage.local</code>）中，仅存在于当前设备上，绝不会同步到你的 Google 账号或其他设备。</li>
+    <li><strong>偏好设置</strong>（当前所选服务商、DeepSeek/Gemini 模型名称、目标语言、显示方式、译文样式）：保存在浏览器的扩展同步存储（<code>chrome.storage.sync</code>）中。如果你开启了浏览器的账号同步，这些设置会由浏览器同步到你登录的其他设备。</li>
+    <li><strong>悬浮按钮位置</strong>：保存在本地扩展存储（<code>chrome.storage.local</code>）中。</li>
+    <li><strong>本地翻译结果缓存</strong>：为减少重复 API 调用并加快加载速度，已翻译的文本段落会保存在你本机浏览器的 <code>IndexedDB</code> 数据库（<code>dst_cache_db</code>）及扩展内存缓存中（最多保留 20,000 条记录，有效期 30 天）。该缓存严格保存在本机设备，绝不会上传至开发者或任何第三方服务器；你可以随时在扩展设置页查看缓存条数并一键清空，或在卸载扩展时一并删除。</li>
   </ul>
 
-  <h2>3. 发送给 DeepSeek 的数据</h2>
-  <p>只有当你在某个网页上点击本扩展的翻译按钮后，本扩展才会读取该网页的文字内容。翻译时，本扩展会把以下内容通过 HTTPS 直接发送到 DeepSeek 官方 API（<code>https://api.deepseek.com</code>）：</p>
+  <h2>3. 发送给你所选翻译服务商的数据</h2>
+  <p>只有当你在某个网页上点击本扩展的翻译按钮（或在设置页点击「测试连接」）后，本扩展才会读取需要翻译的文字内容，并通过 HTTPS 从你的浏览器直接发送到你选择的官方接口，不会经过开发者或其他任何第三方：</p>
   <ul>
-    <li>当前网页中需要翻译的文字段落（随页面滚动按需发送）以及网页标题（作为翻译上下文）；</li>
-    <li>你的 DeepSeek API Key（作为请求的身份验证信息）；</li>
-    <li>你选择的模型名称和目标语言。</li>
+    <li><strong>DeepSeek 官方 API</strong>（<code>https://api.deepseek.com/*</code>）：当你选择 DeepSeek 作为翻译服务商时，本扩展会发送当前网页需翻译的可见文字段落（随页面滚动按需发送）、网页标题（作为上下文）、所选模型与目标语言，并在请求头中携带你的 DeepSeek API Key 进行身份验证。DeepSeek 对数据的处理受 <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noreferrer">DeepSeek 隐私政策</a> 及服务条款约束。</li>
+    <li><strong>Google Gemini 官方 API</strong>（<code>https://generativelanguage.googleapis.com/*</code>，可选）：仅当你主动选择 Google Gemini 并明确授予可选主机权限（<code>optional_host_permissions</code>）后，本扩展才会与该接口通信。翻译时会发送需翻译的可见文字段落、网页标题（作为上下文）、所选模型与目标语言，并通过 <code>x-goog-api-key</code> 请求头携带你的 Gemini API Key 进行身份验证。Google 对数据的处理受 <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google 隐私政策</a> 与 <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Gemini API 附加服务条款</a> 约束。</li>
   </ul>
-  <p>这些数据只发送给 DeepSeek，不会经过开发者或其他任何第三方。DeepSeek 对这些数据的处理受 DeepSeek 自己的服务条款和隐私政策约束，请在 DeepSeek 官网查阅。请勿对包含敏感信息（如密码、银行信息、私人通信）的网页使用翻译功能。</p>
-  <p>在你点击翻译按钮之前，本扩展只会在网页上显示悬浮按钮，不会读取或发送网页内容。代码块、输入框、可编辑区域中的内容不会被翻译或发送。</p>
+  <p>在你点击翻译按钮之前，本扩展只会在网页上显示悬浮按钮，不会读取或发送网页内容。代码块、输入框、可编辑区域中的内容不会被翻译或发送。请勿对包含敏感信息（如密码、银行信息、私人通信）的网页使用翻译功能。</p>
 
   <h2>4. 权限说明</h2>
   <ul>
-    <li><code>storage</code>：保存你的 API Key 和偏好设置。</li>
-    <li>访问 <code>https://api.deepseek.com/*</code>：向 DeepSeek 发送翻译请求。</li>
-    <li>在所有网站上运行内容脚本：在网页上显示翻译按钮，并在你点击后把译文显示在原文旁边。</li>
+    <li><code>storage</code>：保存你的 API Key（仅本地 <code>chrome.storage.local</code>）和偏好设置（<code>chrome.storage.sync</code>）。</li>
+    <li>主机权限 <code>https://api.deepseek.com/*</code>：向 DeepSeek 官方 API 发送翻译请求。</li>
+    <li>可选主机权限 <code>https://generativelanguage.googleapis.com/*</code>（<code>optional_host_permissions</code>）：按需申请，仅在你选择 Google Gemini 并点击授权后用于向 Google Gemini 官方 API 发送翻译请求。</li>
+    <li>在所有网站上运行内容脚本（<code>&lt;all_urls&gt;</code>）：在网页上显示悬浮翻译按钮，并在你点击后把译文显示在原文旁边。</li>
   </ul>
 
   <h2>5. 你的选择</h2>
   <ul>
-    <li>你可以随时在本扩展的设置页中清空或更换 API Key。</li>
-    <li>卸载本扩展后，浏览器会删除本扩展保存的所有本地数据。</li>
-    <li>如需删除已发送给 DeepSeek 的数据，请联系 DeepSeek 或在 DeepSeek 平台中管理你的账户。</li>
+    <li>你可以随时在本扩展的设置页中清空或更换 DeepSeek / Gemini API Key。</li>
+    <li>你可以随时在设置页的「翻译缓存」区域查看已缓存条数并一键清空本机 <code>IndexedDB</code> 翻译缓存。</li>
+    <li>你可以在 Chrome 扩展管理页撤销可选的 Gemini 网站访问权限；卸载本扩展后，浏览器会删除本扩展保存的所有本地数据。</li>
+    <li>如需管理或删除已发送给 DeepSeek 或 Google 的数据，请联系对应服务商或在其官方平台中管理你的账户。</li>
   </ul>
 
   <h2>6. 儿童隐私</h2>
@@ -77,44 +77,44 @@
 <hr />
 
 <section lang="en" id="en">
-  <h1>DeepSeek Immersive Translator Privacy Policy</h1>
-  <p class="meta">Effective date: December 12, 2026</p>
+  <h1>Immersive Translate by CC Privacy Policy</h1>
+  <p class="meta">Effective date: December 16, 2026</p>
 
-  <p>"DeepSeek 沉浸翻译" (DeepSeek Immersive Translator, "the extension") is a Google Chrome extension that translates web pages side by side, using a DeepSeek API key provided by the user. This policy explains what data the extension handles, how it is handled, and the choices you have.</p>
+  <p>"Immersive Translate by CC" (沉浸式翻译 by CC, "the extension") is a Google Chrome extension that translates web pages side by side using a DeepSeek or Google Gemini API key provided by the user. This policy explains what data the extension handles, how it is handled, and the choices you have.</p>
 
   <h2>1. The developer collects no data</h2>
   <p>The extension has no server of its own. The developer does not collect, receive, store, sell or share any of your personal information, browsing history or page content. The extension contains no analytics, advertising or tracking code.</p>
 
   <h2>2. Data stored in your browser</h2>
   <ul>
-    <li><strong>DeepSeek API key</strong>: stored in the browser's local extension storage (<code>chrome.storage.local</code>), on your device only. It is not synced to other devices.</li>
-    <li><strong>Preferences</strong> (model name, target language, display mode, translation style): stored in the browser's extension sync storage (<code>chrome.storage.sync</code>). If browser sync is turned on, the browser syncs these settings to your other signed-in devices.</li>
-    <li><strong>Floating button position</strong>: stored in local extension storage.</li>
-    <li><strong>Translation cache</strong>: kept only in the memory of the current tab and cleared when the page is reloaded or closed.</li>
+    <li><strong>API keys</strong>: your DeepSeek API key (<code>apiKey</code>) and optional Google Gemini API key (<code>geminiApiKey</code>) are stored separately in the browser's local extension storage (<code>chrome.storage.local</code>), on your device only. They are never synced to your Google account or other devices.</li>
+    <li><strong>Preferences</strong> (selected provider, DeepSeek/Gemini model name, target language, display mode, translation style): stored in the browser's extension sync storage (<code>chrome.storage.sync</code>). If browser sync is turned on, the browser syncs these settings to your other signed-in devices.</li>
+    <li><strong>Floating button position</strong>: stored in local extension storage (<code>chrome.storage.local</code>).</li>
+    <li><strong>Local translation cache</strong>: to reduce repeat API calls and improve speed, translated text segments are cached strictly locally on your device in the browser's <code>IndexedDB</code> database (<code>dst_cache_db</code>) along with an in-memory cache (up to 20,000 entries, 30-day TTL). Cached translations are never uploaded to any developer or third-party server. You can view the cached count and clear the cache anytime in the extension's Settings page, or remove all stored data by uninstalling the extension.</li>
   </ul>
 
-  <h2>3. Data sent to DeepSeek</h2>
-  <p>The extension reads a page's text only after you click its translate button on that page. To translate, it sends the following directly to the official DeepSeek API (<code>https://api.deepseek.com</code>) over HTTPS:</p>
+  <h2>3. Data sent to your selected translation provider</h2>
+  <p>The extension reads a page's text only after you click its translate button on that page (or when you click "Test connection" in Settings). Requests are sent directly from your browser over HTTPS to whichever official API you selected, and never pass through the developer or any other third party:</p>
   <ul>
-    <li>the text passages of the current page that need translating (sent on demand as you scroll), and the page title (as translation context);</li>
-    <li>your DeepSeek API key (to authenticate the request);</li>
-    <li>the model name and target language you selected.</li>
+    <li><strong>DeepSeek API</strong> (<code>https://api.deepseek.com/*</code>): when DeepSeek is selected, the extension sends the visible text passages of the current page that need translating (on demand as you scroll), the page title (as context), your selected model and target language, and your DeepSeek API key in the request header for authentication. DeepSeek's handling of this data is governed by the <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noreferrer">DeepSeek Privacy Policy</a> and terms of service.</li>
+    <li><strong>Google Gemini API</strong> (<code>https://generativelanguage.googleapis.com/*</code>, optional): used only if you select Google Gemini and explicitly grant the optional host permission (<code>optional_host_permissions</code>). When used, the extension sends the visible text passages to translate, the page title (as context), your selected model and target language, and your Gemini API key via the <code>x-goog-api-key</code> request header for authentication. Google's handling of this data is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Privacy Policy</a> and the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Gemini API Additional Terms of Service</a>.</li>
   </ul>
-  <p>This data goes only to DeepSeek. It does not pass through the developer or any other third party. DeepSeek's handling of this data is governed by DeepSeek's own terms of service and privacy policy, available on DeepSeek's website. Do not use the translation feature on pages containing sensitive information (such as passwords, banking details or private messages).</p>
-  <p>Before you click the translate button, the extension only shows the floating button on the page; it does not read or send page content. Content in code blocks, input fields and editable areas is never translated or sent.</p>
+  <p>Before you click the translate button, the extension only shows the floating button on the page; it does not read or send page content. Content in code blocks, input fields and editable areas is never translated or sent. Do not use the translation feature on pages containing sensitive information (such as passwords, banking details or private messages).</p>
 
   <h2>4. Permissions</h2>
   <ul>
-    <li><code>storage</code>: to save your API key and preferences.</li>
-    <li>Access to <code>https://api.deepseek.com/*</code>: to send translation requests to DeepSeek.</li>
-    <li>Content script on all sites: to show the translate button on web pages and, after you click it, display translations next to the original text.</li>
+    <li><code>storage</code>: to save your API keys locally (<code>chrome.storage.local</code>) and your preferences (<code>chrome.storage.sync</code>).</li>
+    <li>Host permission <code>https://api.deepseek.com/*</code>: to send translation requests to the official DeepSeek API.</li>
+    <li>Optional host permission <code>https://generativelanguage.googleapis.com/*</code> (<code>optional_host_permissions</code>): requested on demand only when you select Google Gemini and explicitly click authorize, to send translation requests to the official Google Gemini API.</li>
+    <li>Content script on all sites (<code>&lt;all_urls&gt;</code>): to show the floating translate button on web pages and, after you click it, display translations next to the original text.</li>
   </ul>
 
   <h2>5. Your choices</h2>
   <ul>
-    <li>You can clear or replace your API key at any time on the extension's settings page.</li>
-    <li>Uninstalling the extension removes all data it stored in your browser.</li>
-    <li>To delete data already sent to DeepSeek, contact DeepSeek or manage your account on the DeepSeek platform.</li>
+    <li>You can clear or replace your DeepSeek or Gemini API key at any time on the extension's Settings page.</li>
+    <li>You can view the cached entry count and clear the local <code>IndexedDB</code> translation cache at any time on the Settings page.</li>
+    <li>You can revoke the optional Gemini host permission in Chrome's extension settings, or uninstall the extension to remove all local data stored in your browser.</li>
+    <li>To manage or delete data already sent to DeepSeek or Google, contact the respective provider or manage your account on their platform.</li>
   </ul>
 
   <h2>6. Children's privacy</h2>
